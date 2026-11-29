@@ -2,13 +2,13 @@ server:
   port: 8084
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/notification_db
-    username: postgres
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/notification_db
+    username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: ${JPA_SHOW_SQL:true}
     # SSE-запрос живёт долго и не должен держать сессию Hibernate
     open-in-view: false
   # По умолчанию письма уходят в Mailpit из docker-compose.yml.

@@ -1,7 +1,10 @@
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    # в Docker имя хоста контейнера — случайный id, поэтому регистрируемся по IP
+    prefer-ip-address: ${EUREKA_PREFER_IP:false}
 
 management:
   endpoints:
@@ -41,5 +44,6 @@ spring:
 
 # общий секрет: user-service подписывает токены, api-gateway проверяет
 jwt:
-  secret: Nj7G7d8FBewv98mSGc43Bp5hXA39KRvwLpm6/1cTNck5L19Ea9HtNG8Qq2KNlpbN
+  # на сервере задаётся через JWT_SECRET, значение по умолчанию только для локального запуска
+  secret: ${JWT_SECRET:Nj7G7d8FBewv98mSGc43Bp5hXA39KRvwLpm6/1cTNck5L19Ea9HtNG8Qq2KNlpbN}
   expiration-ms: 86400000
